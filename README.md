@@ -9,7 +9,7 @@ For example, while an AI assistant works through an export, keep your appointmen
 
 Monk Desk runs locally. It does not operate the AI, provide a separate computer or limit an assistant’s permissions.
 
-[Download Monk Desk 5.0 for Apple silicon](https://github.com/chrisdseely-dot/monk-desk/raw/refs/heads/main/MonkDesk-5.0-macOS-arm64.zip)
+[Download Monk Desk 5.0 for Apple silicon](https://github.com/chrisdseely-dot/monk-desk/raw/refs/heads/main/MonkDesk-5.0-MonkShade.zip)
 
 Requires macOS 14 or later on Apple silicon. This preview is ad hoc signed and has not been notarized by Apple. macOS may prevent it from opening. Keep your security protections enabled.
 
@@ -29,6 +29,6 @@ An AI assistant can open a window containing your address, inbox or account deta
 - From 1 to 49 the calendar is translucent and clicks pass through.
 - From 50 to 100 you can edit the calendar.
 
-The shade is a visual overlay. It cannot secure the computer or prevent screen capture. Calendar entries use local app preferences. The archive contains no creator calendar entries. This release is a compiled Mac app, not a browser app.
+The shade is a visual overlay. It cannot secure the computer or prevent screen capture. Calendar entries use local app preferences. The archive contains no creator calendar entries. The illustrated MonkShade card is included alongside the app. This release is a compiled Mac app, not a browser app.
 
-ZIP SHA-256 `37ce8ca0e97bd5305c79c3f10ba04339c5cc2d9921b9c0c16ae5a2ac50ea7241`
+ZIP SHA-256 `e9dcc26e703ee430245a7218ec71e37ff0f22eebb6c0e93dad988b51f0d44734`
