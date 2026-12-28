@@ -1,35 +1,155 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monk Desk · My calendar</title><meta property="og:title" content="Monk Desk · Your everyday calendar"><meta property="og:description" content="Open your calendar in a browser. No installation or account needed."><meta property="og:image" content="https://chrisdseely-dot.github.io/monk-desk/MonkShade.jpg"><meta property="og:url" content="https://chrisdseely-dot.github.io/monk-desk/calendar.html">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monk Desk · My calendar</title><meta property="og:title" content="Monk Desk · Your everyday calendar"><meta property="og:description" content="Open your calendar in a browser. No installation or account needed."><meta property="og:image" content="https://chrisdseely-dot.github.io/monk-desk/MonkShade.jpg"><meta property="og:url" content="https://chrisdseely-dot.github.io/monk-desk/calendar.html"></head><body><style>*{box-sizing:border-box}body{margin:0;background:#081d23;color:#fff7e8}button{cursor:pointer}article#diary{max-height:none;display:block;margin:1.5vh auto;border:1px solid #75c5b7}#diary [hidden]{display:none}#diary button{background:#153a40}#diary button:hover{border-color:#fff;background:#2b5858}#diary button.chosen:hover{background:#ffd88a}#diary .grid button{min-height:44px}#diary .bar b{font-size:clamp(18px,2.1vw,26px)}@media(max-width:600px){article#diary{padding:4px}#diary .grid{gap:2px}#diary .pair>div,#diary form{min-width:0}#diary .grid button{font-size:16px}}@media print{body,article#diary,#diary *{background:white!important;color:black!important}#diary .bar button{display:none}#diary .list{max-height:none}}</style><style>
+#diary{width:min(1230px,97vw);max-width:98vw;max-height:95dvh;padding:20px;text-align:left;font:600 19px/1.4 'Trebuchet MS',sans-serif;border:3px solid #efcd8a;border-radius:20px}
+#diary::backdrop{background:#001e1bd9}
+#diary .pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#diary .bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0}
+#diary b{font-size:23px;margin-right:auto}
+#diary button{font:inherit;padding:7px 12px;border:2px solid #eed299;border-radius:10px;box-shadow:none;color:#fff9dd;white-space:normal}
+#diary :focus-visible{outline:3px solid #ffb34a;outline-offset:1px}
+#diary input,#diary select,#diary textarea{display:block;width:100%;padding:9px;border:1px solid #809d91;border-radius:7px;background:#fffdf1;color:#103d36;font:400 20px/1.35 system-ui;user-select:text;margin:3px 0 9px}
+#diary label{display:block;flex:1;min-width:135px}
+#diary .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:12px 0}
+#diary .grid button{padding:9px 0;border:1px solid #699489;min-width:0}
+#diary .grid .marked{box-shadow:inset 0 -5px #f9ae73}
+#diary .grid .today{border:2px solid white}
+#diary button.chosen{background:#ffdf93;color:#153932}
+#diary .list{max-height:220px;overflow:auto}
+#diary .list button{display:block;width:100%;text-align:left;margin:5px 0;overflow-wrap:anywhere}
+#diary small{font:400 16px/1.35 system-ui;color:#ffedc6;letter-spacing:normal;text-transform:none}
+#diary output{display:block;color:#ffe297}
+@media(max-width:830px){#diary .pair{grid-template-columns:1fr}#diary{padding:12px}}
+#diary{background:linear-gradient(130deg,#123f42,#0b262e);border-color:#85e7cf}#diary .pair>div,#diary form{background:#071e254d;padding:14px;border-radius:14px}#diary .pair{gap:10px}#deskClock{color:#aaf5dc}#diary .grid button{padding:6px 0}#diary #newEntry{color:#b9ffed}#diary small{display:block}#diary textarea{min-height:90px}#extra button:first-child{background:#ffdf93;color:#103d36}#diary .grid .marked{background-color:#226456}#diary .grid .chosen{background-color:#ffdf93}
+</style>
 <style>
-*{box-sizing:border-box}body{color:#e6f5f1;background:radial-gradient(ellipse at 75% 0,#15454a,#07191f 65%);min-height:100vh;margin:0;font:19px/1.4 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:clamp(10px,3vw,32px)}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #446363}h1,h2,p{margin:0}h1{font-size:1.36em;letter-spacing:-.04em}h2{font-size:clamp(23px,3vw,32px);line-height:1.25}small,.muted{color:#b6d2d0;font-size:16px}button,textarea{font:inherit;color:inherit;border:1px solid #537879;background:#18363c;border-radius:12px;padding:9px 14px;min-height:46px}button{cursor:pointer;font-weight:600}button:hover{background:#31555c}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffc765;outline-offset:2px}.accent,.accent:hover{background:#8ef0d3;color:#062a28}.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:24px;margin-top:24px}nav{margin-bottom:22px}nav button{padding:6px 14px}#grid,.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.week{color:#9fe4d3;font-size:.92em;margin-bottom:9px}#grid button{position:relative;min-width:0;padding:3px 0 10px;min-height:clamp(48px,6vw,80px);font-size:1.2em;border-color:#315059;background:#122f37}#grid button:hover{background:#284a51}#grid [aria-current=date]{border:2px solid #ffcd7b;color:#ffcf82}#grid [aria-pressed=true]{background:#94ead6;color:#082721}.note:after{content:"";position:absolute;bottom:5px;left:calc(50% - 4px);border-radius:100%;width:8px;height:8px;background:currentColor}aside{padding:20px;border:1px solid #386064;background:#0b242b;border-radius:19px}aside img{width:100%;border-radius:11px;margin-bottom:12px}label{display:block;margin:15px 0 6px}textarea{width:100%;background:#06191f;min-height:138px;resize:vertical}#status{margin-top:9px;min-height:25px;color:#b3eedf}footer{margin-top:17px}#veil{position:fixed;inset:0;background:#06191f;z-index:2;pointer-events:none;opacity:0}#shade{position:relative;z-index:3;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#143438;border-radius:14px;padding:8px 12px}#shade label{margin:0}input{accent-color:#8ef0d3;width:110px;height:32px}#shade button{min-height:40px;padding:5px 11px}#status.error{color:#ffcc83}@media(max-width:830px){.layout{grid-template-columns:1fr;gap:16px}aside img{display:none}#grid,.week{gap:4px}#grid button{font-size:20px}header{padding-bottom:12px}nav{margin-bottom:12px}#shade{gap:7px}button{padding:7px 11px}#shade input{width:85px}main{padding-bottom:60px}}
-</style></head><body><main>
-<header><div id="brand"><h1>Monk Desk</h1><div id="now" class="muted"></div></div>
-<div id="shade"><label for="range">Page shade</label><input id="range" type="range" value="0" min="0" max="100" step="5"><button id="hide">Cover</button><button id="show">Show</button></div></header>
-<div id="content"><div class="layout"><section><nav><h2 id="month" aria-live="polite"></h2><div class="row"><button id="prev" aria-label="Previous month">‹</button><button id="today">Today</button><button id="next" aria-label="Next month">›</button></div></nav>
-<div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="grid"></div>
-<footer class="muted">A dot marks a day with notes. Gold marks today. Choose a date to see or change your plans.</footer></section>
-<aside id="editor"><img src="MonkShade.jpg" alt="Monk Desk" width="500" style="height:auto"><h2 id="day"></h2><label for="notes">Appointments and notes</label><textarea id="notes" placeholder="Add a time and a plan…" maxlength="10000"></textarea>
-<div class="row"><button id="save" class="accent">Save note</button><button id="clear">Clear</button></div><div id="status" role="status"></div></aside></div>
-<footer class="muted">Notes stay in this browser on this device. Clearing site data removes them. The shade covers this page only. <a style="color:#8ef0d3" href="./">About Monk Desk for Mac</a></footer></div></main><div id="veil" aria-hidden="true"></div>
-<script>
-'use strict';
-const el=id=>document.getElementById(id),fmt=(d,opt)=>d.toLocaleDateString('en-CA',opt),label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),key=d=>'monk.calendar.v1.'+[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
-let date=new Date(),dirty=false,bad=false,last='',clearMode=false;
-function status(msg,error=false){el('status').textContent=msg;el('status').className=error?'error':''}
-function read(d){try{return localStorage.getItem(key(d))||''}catch{bad=true;return ''}}
-function grid(){
- let year=date.getFullYear(),month=date.getMonth(),count=new Date(year,month+1,0).getDate(),pad=new Date(year,month,1).getDay(),g=el('grid');g.replaceChildren();
- el('month').textContent=fmt(date,{month:'long',year:'numeric'});
- for(let i=1;i<=count;i++){
- let d=new Date(year,month,i,12),b=document.createElement('button'),has=!!read(d);b.textContent=i;b.dataset.n=i;b.setAttribute('aria-pressed',key(date)===key(d));b.setAttribute('aria-label',label(d)+(has?', has notes':''));if(has)b.className='note';if(i===1)b.style.gridColumnStart=pad+1;if(key(d)===key(new Date()))b.setAttribute('aria-current','date');b.onclick=()=>choose(d,true);g.append(b)}
-}
-function cancelClear(){clearMode=false;el('clear').textContent='Clear'}
-function save(){let v=el('notes').value;try{if(v.trim())localStorage.setItem(key(date),v);else localStorage.removeItem(key(date));bad=false;dirty=false;cancelClear();grid();status(v.trim()?'Saved on this device.':'Note cleared.');return true}catch{status('Could not save. Keep this tab open and copy your note.',true);return false}}
-function choose(d,scroll=false){if(dirty&&!save())return;date=d;cancelClear();grid();el('day').textContent=label(d);el('notes').value=read(d);status(bad?'Storage is unavailable in this browser.':'',bad);if(scroll){el('grid').querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<=830)el('editor').scrollIntoView({block:'nearest'})}}
-el('notes').oninput=()=>{dirty=true;cancelClear();status('Unsaved changes')};el('save').onclick=save;el('clear').onclick=()=>{if(!clearMode){clearMode=true;el('clear').textContent='Confirm clear';status('Press again to clear this day.');return}el('notes').value='';dirty=true;save()};
-el('today').onclick=()=>choose(new Date());for(let [id,n] of [['prev',-1],['next',1]])el(id).onclick=()=>choose(new Date(date.getFullYear(),date.getMonth()+n,1,12));
+body{background:radial-gradient(ellipse at 75% 0,#15454a,#07191f 65%);font:18px system-ui}
+header{max-width:1230px;margin:10px auto 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 12px}
+#shade{position:relative;z-index:3;display:flex;align-items:center;gap:8px;background:#13383b;border-radius:14px;padding:6px;flex-wrap:wrap}
+#shade button{font:inherit;background:#16434a;color:white;border:1px solid #72a2a4;padding:6px 12px;border-radius:9px}
+#range{accent-color:#8ef0d3;width:100px;height:32px}#veil{position:fixed;inset:0;background:#06191f;z-index:2;pointer-events:none;opacity:0}
+#diary .grid button.chosen,#diary button.chosen{background:#94ead6;color:#082721}
+#diary .grid .today{border-color:#ffcd7b}#diary .grid button{font-size:22px}
+#diary .bar{margin:4px 0}#diary .grid{margin:6px 0}#diary input,#diary select,#diary textarea{padding:7px}
+#diary .grid button.marked{box-shadow:inset 0 -5px #ffbd76}#diary #deskAlert{overflow-wrap:anywhere}
+@media print{header,#veil{display:none}}
+</style><header><div id="brand" style="display:flex;align-items:center;gap:12px"><img src="MonkShade.jpg" alt="Monk Desk" width="92" style="border-radius:8px"><time id="deskClock"></time></div><div id="shade"><label for="range">Page shade</label><input id="range" type="range" value="0" min="0" max="100" step="5"><button id="hide">Cover</button><button id="show">Show</button></div></header><div id="veil" aria-hidden="true"></div><main id="content"><article id="diary" aria-label="My calendar">
+<div class="bar"><b id="ownerName"></b><button id="calToday">Today</button><button id="calClose">Print</button><button id="backup">Save a copy</button></div>
+<div id="deskAlert" role="alert" style="color:#ffdf93"></div><div class="pair"><div>
+<div class="bar"><button id="priorMonth" aria-label="Previous month">◀</button><b id="monthTitle"></b><button id="nextMonth" aria-label="Next month">▶</button></div>
+<div class="grid" id="dateGrid"></div>
+<small>Gold line = entry · Gold border = today</small>
+<label>Find a note or appointment<input type="search" id="findEntry" placeholder="Try dentist or power bill"></label>
+<div class="bar"><button id="allDue">Upcoming</button><button id="dailyNote">+ Daily note</button></div><div id="dayList" class="list"></div>
+</div><form id="entryForm">
+<div class="bar"><b id="editDay"></b><button type="button" id="newEntry">+ Appointment</button></div>
+<label>Title<input id="entryTitle" required maxlength="120" placeholder="What’s it for?"></label>
+<div class="bar"><label>Date<input required type="date" id="entryDate"></label><label>Local time (optional)<input type="time" id="entryTime"></label></div>
+<div class="bar"><label>Category<select id="entryKind"><option>Note</option><option>Appointment</option><option>Bill</option><option>Family</option><option>Account reminder</option></select></label>
+<label>Repeat<select id="entryRepeat"><option>Once</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Yearly</option></select></label>
+<label>Priority<select id="entryRank"><option>Normal</option><option>High</option></select></label></div>
+<label>Description &amp; notes<textarea id="entryBody" rows="4" placeholder="Address, what to bring, amount due or date paid…"></textarea></label>
+<div class="bar"><button class="chosen" type="submit">Save entry</button><button type="button" id="cancelEdit">Clear form</button><button type="button" id="deleteEntry">Delete</button></div>
+<output id="entryStatus" role="status"></output>
+</form></div>
+<small>Saved only in this browser on this device. Anyone using this profile can read these notes. Keep passwords in a password manager. Clearing browser data removes entries. Timed entries show an alert while the page is running.</small>
+</article></main><script>const el=id=>document.getElementById(id)
 function shade(n){el('range').value=n;el('veil').style.opacity=n/100;el('content').inert=n===100;el('brand').style.visibility=n===100?'hidden':'visible';el('range').setAttribute('aria-valuetext',n+' percent')}
 el('hide').onclick=()=>shade(100);el('show').onclick=()=>shade(0);el('range').oninput=e=>shade(+e.target.value);document.addEventListener('keydown',e=>{if(e.key==='Escape')shade(0)});
-function tick(){const n=new Date();el('now').textContent=fmt(n,{weekday:'short',month:'short',day:'numeric'})+' · '+n.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});if(last&&last!==key(n))grid();last=key(n)}
-window.addEventListener('pagehide',()=>{if(dirty)save()});tick();setInterval(tick,15000);choose(date);
-</script></body></html>
+const player=0,people=['Mom'];function openDiary(){
+ const get=id=>document.getElementById(id), box=get('diary'), form=get('entryForm'), status=get('entryStatus'), search=get('findEntry')
+ const fields=['Title','Date','Time','Kind','Repeat','Rank','Body'], field=k=>get('entry'+k)
+ const stamp=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ const date=s=>new Date(s+'T12:00:00'), key='monk.calendar.book.2.'+player
+ let selected=stamp(new Date()), editing=-1,dirty=false,records,raw
+ try{raw=localStorage.getItem(key);records=JSON.parse(raw||'[]');if(!Array.isArray(records))throw Error()
+ if(raw===null)for(let n=0;n<localStorage.length;n++){
+ const k=localStorage.key(n),m=/^monk\.calendar\.v1\.(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(k)
+ if(m&&localStorage.getItem(k))records.push({Title:'Daily note',Date:stamp(new Date(+m[1],+m[2]-1,+m[3],12)),Time:'',Kind:'Note',Rank:'Normal',Repeat:'Once',Body:localStorage.getItem(k)})
+ }}catch{alert('Calendar storage unavailable. No entries changed.');return}
+ get('ownerName').textContent='Monk Desk · Calendar'
+ const safe=()=>!dirty||confirm('Discard the changes you have not saved?')
+ function write(next){
+  try{if(localStorage.getItem(key)!==raw){status.textContent='Another window changed your calendar. Reopen the calendar before saving.';return false}
+   const json=JSON.stringify(next);localStorage.setItem(key,json);raw=json;records=next;return true
+  }catch{status.textContent='Could not save. Copy your notes before leaving.';return false}
+ }
+ function button(parent,title,action){
+  const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=action;parent.append(b);return b
+ }
+ function list(){
+  const el=get('dayList'),q=search.value.trim().toLowerCase();el.replaceChildren()
+  records.map((r,i)=>({r,i})).filter(({r})=>q?Object.values(r).join(' ').toLowerCase().includes(q):onDiaryDate(r,selected))
+  .sort((a,b)=>(q?a.r.Date.localeCompare(b.r.Date):0)||a.r.Time.localeCompare(b.r.Time)).forEach(({r,i})=>{
+   button(el,[r.Rank==='High'?'★':'',q?r.Date:'',r.Time,r.Title,r.Kind==='Note'?r.Body.slice(0,48):'','·',r.Kind,r.Repeat==='Once'?'':r.Repeat].filter(Boolean).join(' '),()=>{if(safe())show(q?r.Date:selected,i)})
+  })
+  if(!q&&el.childElementCount===1&&el.firstChild.textContent.includes('Daily note'))el.firstChild.title='Open your saved note'
+  if(!el.childElementCount)el.textContent=q?'No matches.':'No entries for this day.'
+ }
+ function show(s,i=-1){
+  selected=s;editing=i;dirty=false;status.textContent='';search.value=''
+  const d=date(s),y=d.getFullYear(),m=d.getMonth(),g=get('dateGrid')
+  get('monthTitle').textContent=d.toLocaleDateString('en-CA',{month:'long',year:'numeric'})
+  get('editDay').textContent=(i<0?'New · ':'Edit · ')+d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})
+  g.replaceChildren()
+  for(const name of ['Su','Mo','Tu','We','Th','Fr','Sa']){let cell=document.createElement('span');cell.textContent=name;g.append(cell)}
+  for(let j=0;j<new Date(y,m,1).getDay();j++)g.append(document.createElement('span'))
+  for(let n=1;n<=new Date(y,m+1,0).getDate();n++){
+   const day=stamp(new Date(y,m,n)),count=records.filter(r=>onDiaryDate(r,day)).length
+   const b=button(g,n,()=>{if(safe())show(day)});b.className=(day===selected?'chosen ':'')+(count?'marked ':'')+(day===stamp(new Date())?'today':'')
+   b.setAttribute('aria-label',day+' · '+count+' entries')
+  }
+  form.reset();field('Date').value=s;field('Kind').value='Appointment'
+  if(i>=0){for(const k of fields)field(k).value=records[i][k];if(records[i].Repeat!=='Once')status.textContent='Editing the entire series, starting '+records[i].Date}
+  get('deleteEntry').hidden=i<0;list()
+ }
+ form.oninput=()=>dirty=true
+ form.onsubmit=e=>{
+  e.preventDefault();const r=Object.fromEntries(fields.map(k=>[k,field(k).value.trim()]))
+  if(!r.Title){status.textContent='Please enter a title.';return}
+  const next=records.slice();next[editing<0?next.length:editing]=r
+  if(write(next)){show(r.Date);status.textContent='Saved · '+r.Title}
+ }
+ get('deleteEntry').onclick=()=>{if(editing>=0&&confirm(records[editing].Repeat==='Once'?'Delete this entry?':'Delete the entire series?')&&write(records.filter((_,i)=>i!==editing)))show(selected)}
+ search.oninput=list
+ get('cancelEdit').onclick=()=>{if(safe())show(selected)};get('newEntry').onclick=()=>{if(safe()){show(selected);field('Kind').value='Appointment';field('Title').focus()}}
+ get('calToday').onclick=()=>{if(safe())show(stamp(new Date()))}
+ for(const [id,delta] of [['priorMonth',-1],['nextMonth',1]])get(id).onclick=()=>{const d=date(selected);if(safe())show(stamp(new Date(d.getFullYear(),d.getMonth()+delta,1)))}
+ get('calClose').onclick=()=>window.print()
+ get('dailyNote').onclick=()=>{if(safe()){show(selected);field('Kind').value='Note';field('Title').value='Daily note';field('Body').focus()}}
+ get('backup').onclick=()=>{
+ const a=document.createElement('a');a.download='Moms-Desk-'+stamp(new Date())+'.txt'
+ a.href=URL.createObjectURL(new Blob([records.slice().sort((a,b)=>a.Date.localeCompare(b.Date)).map(r=>[r.Date+' '+r.Time,r.Title,r.Kind+' · '+r.Repeat+' · '+r.Rank,r.Body].join('\n')).join('\n\n')],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+ get('allDue').onclick=()=>{
+ const el=get('dayList');el.replaceChildren();search.value=''
+ const d=new Date();for(let n=0;n<90&&el.childElementCount<40;n++,d.setDate(d.getDate()+1)){
+ const s=stamp(d);records.forEach((r,i)=>{if(onDiaryDate(r,s))button(el,s+' '+r.Time+' · '+r.Title,()=>{if(safe())show(s,i)})})}
+ if(!el.childElementCount)el.textContent='No entries in the next 90 days.'}
+ window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+ box.oncancel=e=>{if(!safe())e.preventDefault()}
+ box.onkeydown=e=>{if(e.key==='Escape')shade(0)}
+ show(selected);box.open=true;deskTick()
+}
+function onDiaryDate(r,s){
+ if(s<=r.Date)return s===r.Date
+ if(r.Repeat==='Daily')return true
+ if(r.Repeat==='Weekly')return new Date(s+'T12:00:00').getDay()===new Date(r.Date+'T12:00:00').getDay()
+ const [y,m,d]=s.split('-').map(Number)
+ return (r.Repeat==='Monthly'||(r.Repeat==='Yearly'&&m===Number(r.Date.slice(5,7))))&&d===Math.min(Number(r.Date.slice(8)),new Date(y,m,0).getDate())
+}
+
+
+function deskTick(){
+ const d=new Date(),tm=d.toTimeString().slice(0,5),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ document.getElementById('deskClock').textContent=d.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+ try{
+ const due=JSON.parse(localStorage.getItem('monk.calendar.book.2.'+player)||'[]').filter(r=>r.Time===tm&&onDiaryDate(r,day))
+ if(due.length&&deskTick.last!==day+tm+player){
+  deskTick.last=day+tm+player
+  const line='Due now · '+tm+' · '+due.map(r=>r.Title).join(' / ')
+  if(document.getElementById('diary').open)document.getElementById('deskAlert').textContent=line
+  else window.alert(line)
+ }
+ }catch{}
+}
+setInterval(deskTick,15000)
+
+openDiary()</script></html>
