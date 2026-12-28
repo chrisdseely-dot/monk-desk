@@ -1,5 +1,5 @@
 # Monk Desk
-[![Monk Desk calendar and privacy shade](MonkDesk.jpg)](https://chrisdseely-dot.github.io/monk-desk/)
+[![Monk Desk calendar and privacy shade](MonkShade.jpg)](https://chrisdseely-dot.github.io/monk-desk/)
 
 **A virtual workshade for people who work alongside AI.**
 
