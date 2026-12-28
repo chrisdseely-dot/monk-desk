@@ -1,5 +1,5 @@
 # Monk Desk
-![Monk Desk calendar and privacy shade](MonkDesk.jpg)
+[![Monk Desk calendar and privacy shade](MonkDesk.jpg)](https://chrisdseely-dot.github.io/monk-desk/)
 
 **A virtual workshade for people who work alongside AI.**
 
@@ -12,6 +12,16 @@ Monk Desk runs locally. It does not operate the AI, provide a separate computer 
 [Download Monk Desk 5.0 for Apple silicon](https://github.com/chrisdseely-dot/monk-desk/raw/refs/heads/main/MonkDesk-5.0-macOS-arm64.zip)
 
 Requires macOS 14 or later on Apple silicon. This preview is ad hoc signed and has not been notarized by Apple. macOS may prevent it from opening. Keep your security protections enabled.
+
+## MonkShade for AI livestreams
+
+An AI assistant can open a window containing your address, inbox or account details while you’re sharing your screen. **MonkShade can help prevent accidental doxxing** if the fully closed shade covers that information in your outgoing video. It does not detect sensitive text, block new windows or redact your calendar.
+
+1. Before going live, hide personal appointments and notifications. Use harmless test data.
+2. Close the shade fully. Record a short test with your actual streaming setup. Open another window and check the recording, including screen edges.
+3. Keep a safe scene ready in OBS. Switch to it before an assistant opens anything private. Window or application capture can bypass an overlay even if you see it on your own screen.
+
+[How OBS captures macOS windows and displays](https://obsproject.com/kb/macos-screen-capture-source)
 
 ## Using the shade
 
